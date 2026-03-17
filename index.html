@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra · Interactive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>Algebra</h1>
+                <p class="author">人教版 / Sullivan / Axler</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="Search topics...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer"><p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao · AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>Algebra</h1>
+                    <h2>Equations, Functions, Polynomials, and Logarithms</h2>
+                    <p class="welcome-description">
+                        A comprehensive, interactive high-school algebra course.
+                        From basic equations to polynomial roots and logarithmic functions,
+                        every concept visualized and practiced.
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>Course Roadmap</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: Foundations</h4>
+                            <ul>
+                                <li>Ch 0: Numbers &amp; the Real Line</li>
+                                <li>Ch 1: Expressions &amp; Simplification</li>
+                                <li>Ch 2: Linear Equations &amp; Inequalities</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: Functions</h4>
+                            <ul>
+                                <li>Ch 3: Functions &amp; Their Graphs</li>
+                                <li>Ch 4: Transformations of Functions</li>
+                                <li>Ch 5: Combining Functions</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: Polynomial &amp; Rational Functions</h4>
+                            <ul>
+                                <li>Ch 6: Quadratic Functions</li>
+                                <li>Ch 7: Polynomial Functions</li>
+                                <li>Ch 8: Rational Functions</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: Exponential &amp; Logarithmic</h4>
+                            <ul>
+                                <li>Ch 9: Exponential Functions</li>
+                                <li>Ch 10: Logarithmic Functions</li>
+                                <li>Ch 11: Exponential &amp; Log Equations</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: Systems &amp; Sequences</h4>
+                            <ul>
+                                <li>Ch 12: Systems of Equations</li>
+                                <li>Ch 13: Systems of Inequalities</li>
+                                <li>Ch 14: Sequences &amp; Series</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part F: Advanced Topics</h4>
+                            <ul>
+                                <li>Ch 15: Complex Numbers</li>
+                                <li>Ch 16: Matrices &amp; Determinants</li>
+                                <li>Ch 17: Counting &amp; Probability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">Select a chapter from the sidebar to begin.</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <article id="section-content"></article>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>Practice Time!</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn" disabled>&larr; Previous</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">Next &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="viz-engine.js"></script>
+
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'Numbers & the Real Line',          file:'ch00-numbers-real-line'},
+        {number:1,  id:'ch01', title:'Expressions & Simplification',     file:'ch01-expressions'},
+        {number:2,  id:'ch02', title:'Linear Equations & Inequalities',  file:'ch02-linear-equations'},
+        {number:3,  id:'ch03', title:'Functions & Their Graphs',         file:'ch03-functions-graphs'},
+        {number:4,  id:'ch04', title:'Transformations of Functions',     file:'ch04-transformations'},
+        {number:5,  id:'ch05', title:'Combining Functions',              file:'ch05-combining-functions'},
+        {number:6,  id:'ch06', title:'Quadratic Functions',              file:'ch06-quadratics'},
+        {number:7,  id:'ch07', title:'Polynomial Functions',             file:'ch07-polynomials'},
+        {number:8,  id:'ch08', title:'Rational Functions',               file:'ch08-rational-functions'},
+        {number:9,  id:'ch09', title:'Exponential Functions',            file:'ch09-exponential'},
+        {number:10, id:'ch10', title:'Logarithmic Functions',            file:'ch10-logarithmic'},
+        {number:11, id:'ch11', title:'Exponential & Log Equations',      file:'ch11-exp-log-equations'},
+        {number:12, id:'ch12', title:'Systems of Equations',             file:'ch12-systems-equations'},
+        {number:13, id:'ch13', title:'Systems of Inequalities',          file:'ch13-systems-inequalities'},
+        {number:14, id:'ch14', title:'Sequences & Series',               file:'ch14-sequences-series'},
+        {number:15, id:'ch15', title:'Complex Numbers',                  file:'ch15-complex-numbers'},
+        {number:16, id:'ch16', title:'Matrices & Determinants',          file:'ch16-matrices'},
+        {number:17, id:'ch17', title:'Counting & Probability',           file:'ch17-counting-probability'}
+    ];
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>
